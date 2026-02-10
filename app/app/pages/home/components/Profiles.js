@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimateButton } from '@/app/common/components/AnimateButton';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -51,50 +52,60 @@ export const Profiles = () => {
     }, []);
 
     return (
-        <div ref={sectionRef} className="w-full flex pt-20 min-h-[120vh]">
-            <div className="flex-1 flex flex-col">
-                {PROFILES.map((profile) => {
-                    const isActive = hoveredId === profile.id;
-                    return (
-                        <div
-                            key={profile.id}
-                            className="flex items-center l group"
-                            onMouseEnter={() => setHoveredId(profile.id)}
-                            onMouseLeave={() => setHoveredId(null)}
-                        >
-                            <div className='w-[20%]'>
-                                <div className="hidden group-hover:flex 
+        <div>
+            <div ref={sectionRef} className="w-full flex pt-20 ">
+                <div className="flex-1 flex flex-col">
+                    {PROFILES.map((profile) => {
+                        const isActive = hoveredId === profile.id;
+                        return (
+                            <div
+                                key={profile.id}
+                                className="flex items-center l group"
+                                onMouseEnter={() => setHoveredId(profile.id)}
+                                onMouseLeave={() => setHoveredId(null)}
+                            >
+                                <div className='w-[20%]'>
+                                    <div className="hidden group-hover:flex 
                                  flex-col text-[0.65rem] uppercase tracking-wider text-[#999]">
-                                    <span>{profile.label}</span>
-                                    <span>{profile.number}</span>
+                                        <span>{profile.label}</span>
+                                        <span>{profile.number}</span>
+                                    </div>
+                                </div>
+                                <div
+                                    className={`text-[5.063rem] cursor-pointer leading-22 w-[60%] font-semibold tracking-[-.015em] uppercase transition-all duration-300 ease-in-out ${isActive
+                                        ? 'opacity-100 text-[#201a39] translate-x-8'
+                                        : 'opacity-[0.35] text-[#171717] translate-x-0'
+                                        }`}
+                                >
+                                    {profile.name.toUpperCase()}
                                 </div>
                             </div>
-                            <div
-                                className={`text-[5.063rem] cursor-pointer leading-22 w-[60%] font-semibold tracking-[-.015em] uppercase transition-all duration-300 ease-in-out ${isActive
-                                    ? 'opacity-100 text-[#201a39] translate-x-8'
-                                    : 'opacity-[0.35] text-[#171717] translate-x-0'
-                                    }`}
-                            >
-                                {profile.name.toUpperCase()}
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-            <div className="w-[25%] flex-shrink-0 flex items-start justify-end overflow-visible">
-                <div
-                    ref={imageWrapRef}
-                    className="w-full  aspect-3/4 h-[30rem]  overflow-hidden will-change-transform"
-                >
-                    {activeProfile ? (
-                        <img
-                            src={activeProfile.image}
-                            alt={activeProfile.name}
-                            className="w-full h-full object-cover grayscale"
-                        />
-                    ) : null}
+                        );
+                    })}
+                </div>
+                <div className="w-[25%] flex-shrink-0 flex items-start justify-end overflow-visible">
+                    <div
+                        ref={imageWrapRef}
+                        className="w-full  aspect-3/4 h-[30rem]  overflow-hidden will-change-transform"
+                    >
+                        {activeProfile ? (
+                            <img
+                                src={activeProfile.image}
+                                alt={activeProfile.name}
+                                className="w-full h-full object-cover grayscale"
+                            />
+                        ) : null}
+                    </div>
                 </div>
             </div>
+            <div className='flex w-full pt-20'>
+               <div className='w-[15%]'/>
+               <div>
+                <AnimateButton className='bg-[#d0cfd4]! pl-5! gap-7! text-xs! py-3!'>
+                View all speakers 
+                </AnimateButton>
+               </div>
+            </div> 
         </div>
     );
 };

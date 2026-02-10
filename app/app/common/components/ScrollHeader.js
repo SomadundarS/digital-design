@@ -38,7 +38,7 @@ export function ScrollHeader() {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50  transition-transform duration-300 ease-out ${!atTop ? 'backdrop-blur-[32px] bg-[#19182366]' : ''}`}
+      className={`fixed top-0 left-0 right-0 z-10000  transition-transform duration-300 ease-out ${!atTop ? 'backdrop-blur-[32px] bg-[#19182366]' : ''}`}
       style={{
         transform: isHidden ? 'translateY(-100%)' : 'translateY(0)',
       }}

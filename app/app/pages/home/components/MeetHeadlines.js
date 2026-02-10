@@ -1,9 +1,10 @@
-import { Profiles } from "./components/Profiles"
+import { Profiles } from "./Profiles"
+
 
 export const MeetHeadlines = () => {
     return (
         <div className="w-full px-5 mx-auto py-14">
-            <div className="w-full flex justify-between items-center text-[6rem] uppercase font-semibold ">
+            <div className="w-full flex justify-between items-center text-[6rem] text-[#201a39] uppercase font-semibold ">
                 <div className="">
                     Meet our
                 </div>

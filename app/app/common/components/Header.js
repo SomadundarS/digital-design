@@ -25,7 +25,7 @@ export const Header = () => {
                         </div>
                     ))}
                     <AnimateButton>
-                        <div className="text-[#201a39] font-medium text-sm uppercase ">
+                        <div className="text-[#201a39] font-medium text-xs! gap-5  uppercase ">
                             Get tickets
                         </div>
                     </AnimateButton>
