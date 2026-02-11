@@ -261,3 +261,49 @@
   transition: opacity 0.3s ease-in-out;
 }
 
+/* Text glitch – scroll-triggered RGB split */
+.text-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.text-glitch__original {
+  position: relative;
+  z-index: 1;
+}
+
+.text-glitch__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.text-glitch__layer--r {
+  color: #C0C0C0;
+  mix-blend-mode: screen;
+}
+
+.text-glitch__layer--b {
+  color: #E8E8E8;
+  mix-blend-mode: screen;
+}
+
+/* Text type – typing cursor */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.text-type__cursor {
+  display: inline-block;
+  animation: cursor-blink 0.8s steps(2) infinite;
+}
+
+/* Text blink – thunder flash */
+.text-blink [data-text-blink-line] {
+  text-shadow: none;
+}
+

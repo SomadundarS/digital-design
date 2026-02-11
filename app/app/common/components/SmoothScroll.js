@@ -22,15 +22,24 @@ export function SmoothScroll({ children }) {
         if (arguments.length) lenis.scrollTo(value);
         return lenis.scroll;
       },
+      getBoundingClientRect() {
+        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+      },
     });
 
-    const raf = (time) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    };
-    requestAnimationFrame(raf);
+    const raf = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    // Recalculate ScrollTrigger positions after layout (helps footer triggers)
+    const onLoad = () => ScrollTrigger.refresh();
+    const t = setTimeout(() => ScrollTrigger.refresh(), 100);
+    window.addEventListener('load', onLoad);
 
     return () => {
+      clearTimeout(t);
+      window.removeEventListener('load', onLoad);
+      gsap.ticker.remove(raf);
       lenis.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };

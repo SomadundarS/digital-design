@@ -1,5 +1,8 @@
 'use client';
 
+import { TextBlink } from '@/app/common/components/TextBlink';
+import { TextGlitch } from '@/app/common/components/TextGlitch';
+import { TextType } from '@/app/common/components/TextType';
 import { useRef, useEffect, useState } from 'react';
 
 const TOPIC_LINES = [
@@ -124,19 +127,24 @@ export const Topics = () => {
         <section ref={sectionRef} className="bg-[#201a39] relative w-full overflow-x-hidden py-16">
             <div className='px-5 mx-auto w-full'>
                 <div className='text-white text-[7rem] w-[50%] text-end pb-15 uppercase font-semibold tracking-[-.015em]'>
-                    Topics
+                    <TextGlitch typing>Topics</TextGlitch>
                 </div>
                 <div className='w-full flex pb-30'>
                     <div className='w-[30%]'>
                         <div className='text-white w-[50%] leading-4 uppercase font-mono text-sm'>
-                            Join the conversation where digital design fuels global change.
+                            <TextType lines={["Join the conversation", "where digital design fuels", "global change."]} />
                         </div>
                     </div>
                     <div className='w-[70%]'>
                         <div className='text-white w-[45%]'>
-                            Digital design represents the cutting edge of the design industry,
-                            playing an ever-growing and crucial role in the commercial success
-                            of products and services across all industries today.
+                            <TextBlink
+                                lines={[
+                                    "Digital design represents the cutting edge of the design industry,",
+                                    "playing an ever-growing and crucial role in the commercial success",
+                                    "of products and services across all industries today.",
+                                ]}
+                                scrollOptions={{ fadeIn: true, lineDelay: 0.02, fadeDuration: 0.12, duration: 0.02 }}
+                            />
                         </div>
                     </div>
                 </div>
@@ -156,11 +164,11 @@ export const Topics = () => {
             </div>
             <div className="absolute text-white bottom-5 px-5 w-full">
               <div className="flex justify-between items-center w-full gap-4">
-                {TOPIC_FOOTER_LABELS.map((label, i) => (
-                  <div key={i} className="text-white uppercase font-mono text-xs">
-                    {label}
-                  </div>
-                ))}
+                <TextType
+                  words={TOPIC_FOOTER_LABELS}
+                  className="text-white uppercase font-mono text-xs w-full"
+                  scrollOptions={{ start: 'top 90%', lineDelay: 0.35, stagger: 0.06, duration: 0.06 }}
+                />
               </div>
             </div>
         </section>

@@ -6,6 +6,8 @@ import { Explore } from "./pages/home/components/Explore";
 import { Topics } from "./pages/home/components/Topics";
 import { GetTickets } from "./pages/home/components/GetTickets";
 import { Partner } from "./pages/home/components/Partner";
+import { Questions } from "./pages/home/components/Questions";
+import { Footer } from "./common/components/Footer";
 
 
 export default function Home() {
@@ -18,6 +20,8 @@ export default function Home() {
       <Topics/>
       <GetTickets/>
       <Partner/>
+      <Questions/>
+      <Footer/>
     </div>
   );
 }
